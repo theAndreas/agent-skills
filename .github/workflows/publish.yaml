@@ -1,0 +1,35 @@
+name: Publish
+# Validates every package on each push and pull request; publishes the new versions to ghcr.io
+# when started by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: grimoire-rs/setup-grimoire@v1
+        with:
+          version: v0.17.0
+      - name: Validate
+        run: |
+          grim build skills/implementation-loop
+          grim build agents/fresh-reviewer.md --kind agent
+      - name: Publish
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "${GITHUB_TOKEN}" | grim login ghcr.io -u "${{ github.actor }}" --password-stdin --allow-insecure-store
+          grim publish

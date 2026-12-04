@@ -1,0 +1,17 @@
+#:schema https://grimoire.rs/schemas/publish.schema.json
+# Every package of this repository, published flat to ghcr.io/theandreas/agent-skills/<name>.
+# The release workflow runs `grim publish`; an entry whose exact version exists already is
+# skipped, so a new release is a new version here.
+registry = "ghcr.io"
+repository_prefix = "theandreas/agent-skills"
+
+[metadata]
+license = "MIT"
+repository = "https://github.com/theandreas/agent-skills"
+authors = "theandreas"
+
+[agents.fresh-reviewer]
+version = "1.0.0"
+
+[skills.implementation-loop]
+version = "1.0.0"
