@@ -1,0 +1,12 @@
+#:schema https://grimoire.rs/schemas/hook.schema.json
+schema = 1
+name = "no-ai-attribution-guard"
+description = "Once armed (grim hooks are experimental and off by default): denies a commit, tag or merge, a gh or glab write and a GitHub or GitLab MCP write whose message, description or body credits an AI agent: a co-author or similar trailer, a 'Generated with' line, or an agent's git identity. Enforces the rule no-ai-attribution. Catches a mistake; not a security boundary."
+
+[[hooks]]
+id = "deny-attribution"
+event = "PreToolUse"
+tier = "gatekeeper"
+matcher = "Bash|mcp__*git*|mcp__*Git*"
+argv = ["python3", "${GRIM_HOOK_DIR}/guard.py"]
+timeout = 10

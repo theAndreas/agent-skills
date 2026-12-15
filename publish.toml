@@ -15,3 +15,9 @@ version = "1.1.0"
 
 [skills.implementation-loop]
 version = "1.0.0"
+
+[rules.no-ai-attribution]
+version = "1.0.0"
+
+[hooks.no-ai-attribution-guard]
+version = "1.0.0"
