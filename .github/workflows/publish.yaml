@@ -26,6 +26,9 @@ jobs:
         run: |
           grim build skills/implementation-loop
           grim build agents/fresh-reviewer.md --kind agent
+          grim build rules/no-ai-attribution.md
+          grim build hooks/no-ai-attribution-guard
+          python3 tests/no-ai-attribution-guard/run.py
       - name: Publish
         if: github.event_name == 'workflow_dispatch'
         env:
