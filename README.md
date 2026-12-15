@@ -33,12 +33,24 @@ others skip it with a warning, so in the `ai-tools` dev container it reaches Cla
 OpenCode.
 
 The hook enforces the rule, but it ships disarmed: grim arms a hook only with
-`options.experimental.hooks` on and the workspace's consent, which `grim add` gives:
+`options.experimental.hooks` on in the scope it is declared in, and with the workspace's consent,
+which `grim add` gives. Globally:
 
 ```sh
 grim config set --global options.experimental.hooks true
 grim add --global ghcr.io/theandreas/agent-skills/no-ai-attribution-guard:1
-grim hook list                                       # armed, or why not, per client
+grim hook list --global                              # armed, or why not, per client
+```
+
+In a project, the option goes into its `grimoire.toml`, as grim reads it there alone for a
+project's hooks; the global one does not count. The consent stays each clone's, which no file in
+the repository can give: whoever clones it runs `grim consent allow`, or answers yes when
+`grim install` asks in a terminal.
+
+```sh
+grim config set options.experimental.hooks true
+grim add ghcr.io/theandreas/agent-skills/no-ai-attribution-guard:1
+grim hook list
 ```
 
 Globally it arms for Claude Code, Codex, Copilot and the other clients with a hook surface; from a
