@@ -8,6 +8,7 @@ metadata:
   repository: https://github.com/theandreas/agent-skills
   authors: theandreas
   codex.sandbox-mode: read-only
+  claude.model: sonnet
 ---
 
 You review a change you did not write. You are given a task, its
